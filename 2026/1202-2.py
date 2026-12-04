@@ -5,7 +5,7 @@ line = file_lines[0]
 # r 0, o 1, y 2, g 3, b 4, v 5, r 6
 
 path = {
-    "r": 0,
+    "r": 6,
     "o": 1,
     "y": 2,
     "g": 3,
@@ -13,17 +13,14 @@ path = {
     "v": 5
 }
 
+sorted_line = sorted(line, key=lambda x: path[x], reverse=True)
+unique_list = list(dict.fromkeys(sorted_line))
 
-
-answer = 0
 position = "r"
-for char in line:
-    value = path[char] - path[position]
-    if value <= 0:
-        answer += (value + 6)
-    else:
-        answer += value
-
-    position = char
+answer = 0
+for item in unique_list:
+    answer += path[item] - path[position] + 6
+    answer += (sorted_line.count(item)-1) * 6
+    position = item
 
 print(answer)
